@@ -100,6 +100,8 @@ try {
     "vendor",
     "auth.json",
     "uploads",
+    "var",
+    "tests",
   ]);
 
   cpSync(backendDir, backendOutput, {
@@ -157,6 +159,19 @@ try {
     requireFile(join(browser, "index.html"));
     cpSync(browser, app.target, { recursive: true });
   }
+
+  // Az admin kliensoldali útvonalai frissítéskor is az index.html-re mutassanak.
+  writeFileSync(
+    join(adminOutput, ".htaccess"),
+    [
+      "RewriteEngine On",
+      "RewriteBase /admin/",
+      "RewriteCond %{REQUEST_FILENAME} !-f",
+      "RewriteCond %{REQUEST_FILENAME} !-d",
+      "RewriteRule ^ index.html [L]",
+      "",
+    ].join("\n")
+  );
 
   // A szerveren a backend/ és a public_html/ testvérmappák.
   const apiOutput = join(publicOutput, "api");
