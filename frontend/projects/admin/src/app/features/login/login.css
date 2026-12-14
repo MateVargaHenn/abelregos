@@ -1,0 +1,458 @@
+/* Oldal és kompozíció */
+:host {
+    --entry-duration: 1120ms;
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.login-composition {
+    width: min(1030px, 100%);
+    min-width: 0;
+}
+
+/* Külső filmkeret és háttérpapír */
+.film-stack {
+    position: relative;
+    isolation: isolate;
+    transform: rotate(-1deg);
+    box-shadow: 0 12px 24px rgba(27, 29, 27, 0.18);
+}
+
+.backing-paper {
+    position: absolute;
+    inset: -5px 9px 5px 13px;
+    z-index: -1;
+    background-color: var(--backing-paper);
+    transform: rotate(1.4deg);
+    clip-path: polygon(
+        0 0, 99% 1%, 100% 90%, 98% 91%,
+        99% 100%, 2% 99%, 0 96%
+    );
+}
+
+.login-film {
+    position: relative;
+    padding: 0 13px;
+    background-color: var(--ink);
+    color: var(--ink);
+    font: 400 16px/1.5 Arial, Helvetica, sans-serif;
+}
+
+/* A két fekete szegély külön sor: nem részei a kéthasábos gridnek. */
+.film-topline,
+.film-bottomline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 39px;
+    color: var(--paper);
+    font: 400 12px/1.5 var(--mono);
+    letter-spacing: 0.015em;
+}
+
+.film-topline {
+    padding-inline: 8px 20px;
+}
+
+.film-title {
+    text-transform: uppercase;
+}
+
+.film-credit {
+    margin-right: 100px;
+    opacity: 0.65;
+}
+
+.film-bottomline {
+    min-height: 34px;
+    padding-inline: 8px;
+}
+
+.film-holes {
+    flex-shrink: 0;
+    width: 132px;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg, var(--paper) 0 9px, transparent 9px 20px
+    );
+}
+
+/* Belső képfelület: a háttér, a bal oldali felirat és a papír közös tere. */
+.login-scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    min-height: 540px;
+    padding: 28px 38px 28px 30px;
+    overflow: hidden;
+    background-color: #080a08;
+}
+
+.scene-stills,
+.scene-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.scene-stills {
+    z-index: -2;
+    overflow: hidden;
+}
+
+.scene-still {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 48%;
+    filter: grayscale(1) contrast(1.12);
+    transform: scale(1.03);
+}
+
+.scene-still--2,
+.scene-still--3 {
+    visibility: hidden;
+}
+
+.scene-still--2 {
+    animation: frame-second var(--entry-duration, 1120ms) steps(1, end) both;
+}
+
+.scene-still--3 {
+    animation: frame-third var(--entry-duration, 1120ms) steps(1, end) both;
+}
+
+.scene-shade {
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        #080a08a3 0%,
+        #080a0873 33%,
+        #080a08c9 75%,
+        #080a08e6 100%
+    );
+}
+
+.login-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    opacity: 0.075;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.75' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Időkód és keresősarkok: a belső képfelülethez igazodnak. */
+.film-timecode {
+    position: absolute;
+    top: 22px;
+    left: 63px;
+    color: #ece9dfa6;
+    font: 400 12px/1.5 var(--mono);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+.film-timecode::after {
+    content: '00:00:08';
+    animation: timecode-count var(--entry-duration, 1120ms) steps(1, end) both;
+}
+
+.viewfinder {
+    position: absolute;
+    z-index: 1;
+    width: 25px;
+    height: 25px;
+    border-style: solid;
+    border-color: #ece9df75;
+    pointer-events: none;
+}
+
+.viewfinder--tl {
+    top: 21px;
+    left: 22px;
+    border-width: 1px 0 0 1px;
+}
+
+.viewfinder--br {
+    right: 22px;
+    bottom: 21px;
+    border-width: 0 1px 1px 0;
+}
+
+/* A papír helye és az űrlap */
+.paper-place {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 17px 0;
+}
+
+.login-form {
+    position: relative;
+    isolation: isolate;
+    width: min(398px, 100%);
+    min-width: 0;
+    margin: 0;
+    padding: 28px 31px 24px;
+    background-color: #f0ede3;
+    box-shadow: 4px 7px 8px #0004;
+    transform: rotate(1deg);
+    animation: form-enter var(--entry-duration, 1120ms) steps(1, end) both;
+}
+
+.login-form::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -13px;
+    left: calc(50% - 48px);
+    width: 96px;
+    height: 26px;
+    background-color: #d0c6a48c;
+    transform: rotate(7deg);
+    pointer-events: none;
+    clip-path: polygon(
+        2% 0, 99% 4%, 96% 16%, 100% 26%, 97% 52%,
+        99% 80%, 97% 100%, 0 97%, 3% 82%, 0 75%, 3% 50%, 0 22%
+    );
+}
+
+.login-form::after {
+    content: '';
+    position: absolute;
+    inset: 0 -1px -4px;
+    z-index: -1;
+    background-color: inherit;
+    pointer-events: none;
+    clip-path: polygon(
+        0 0, 100% 0, 100% 98%, 98% 99%, 96% 98%, 93% 100%,
+        90% 98%, 86% 99%, 82% 98%, 78% 100%, 75% 98%, 72% 99%,
+        68% 98%, 65% 100%, 62% 98%, 58% 99%, 54% 98%, 50% 100%,
+        47% 98%, 43% 99%, 39% 98%, 36% 100%, 32% 98%, 28% 99%,
+        25% 98%, 22% 100%, 18% 98%, 14% 99%, 10% 98%, 7% 100%,
+        3% 98%, 0 99%
+    );
+}
+
+.paper-kicker {
+    margin: 0 0 7px;
+    color: #5e6055;
+    font: 400 12px/1.5 var(--mono);
+    letter-spacing: 0.01em;
+}
+
+.login-form h1 {
+    margin: 0 0 25px;
+    font: 700 55px/1 var(--display);
+    letter-spacing: -0.02em;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font: 600 14px/1.5 Arial, Helvetica, sans-serif;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 10px 13px;
+    border: 1px solid #a9ab9e;
+    border-radius: 0;
+    background-color: #f9f7f0;
+    color: var(--ink);
+    font: 400 16px/1.4 Arial, Helvetica, sans-serif;
+    appearance: none;
+}
+
+.field input::placeholder {
+    color: #777a6d;
+    opacity: 1;
+}
+
+.field input:focus {
+    border-color: var(--red);
+    outline: 0;
+    box-shadow: 0 0 0 2px #d83c2230;
+}
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 6px;
+    padding: 12px 16px;
+    border: 1px solid var(--red);
+    text-align: left;
+    font: 600 16px/1.5 Arial, Helvetica, sans-serif;
+    box-shadow: 2px 3px 0 #92301d2e;
+}
+
+.login-submit:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 4px;
+}
+
+.button-mark {
+    flex-shrink: 0;
+    width: 21px;
+    height: 3px;
+    background-color: #f3eedf;
+}
+
+.login-note {
+    margin: 16px 0 0;
+    color: #6a6d60;
+    font: 400 12px/1.6 var(--mono);
+}
+
+/* Bélyegző */
+.motion-stamp {
+    position: absolute;
+    z-index: 10;
+    top: -28px;
+    right: -23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 114px;
+    height: 114px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    background-color: var(--paper);
+    color: var(--red);
+    text-align: center;
+    font: 700 29px/0.86 var(--display);
+    transform: rotate(15deg);
+}
+
+/* Közös animációs idővonal */
+@keyframes form-enter {
+    0%   { transform: translate(125%, 40px) rotate(11deg); }
+    15%  { transform: translate(87%, 13px) rotate(8deg); }
+    30%  { transform: translate(58%, -13px) rotate(-5deg); }
+    45%  { transform: translate(29%, 12px) rotate(4deg); }
+    60%  { transform: translate(9%, -8px) rotate(-2deg); }
+    75%  { transform: translate(-3%, 5px) rotate(3deg); }
+    90%  { transform: translate(2%, -2px) rotate(0.2deg); }
+    100% { transform: translate(0, 0) rotate(1deg); }
+}
+
+@keyframes frame-second {
+    0%, 15%, 45%, 60%, 90%, 100% { visibility: hidden; }
+    30%, 75% { visibility: visible; }
+}
+
+@keyframes frame-third {
+    0%, 15%, 30%, 60%, 75%, 100% { visibility: hidden; }
+    45%, 90% { visibility: visible; }
+}
+
+@keyframes timecode-count {
+    0%   { content: '00:00:00'; }
+    10%  { content: '00:00:01'; }
+    20%  { content: '00:00:02'; }
+    30%  { content: '00:00:03'; }
+    40%  { content: '00:00:04'; }
+    50%  { content: '00:00:05'; }
+    60%  { content: '00:00:06'; }
+    70%  { content: '00:00:07'; }
+    80% { content: '00:00:08'; }
+    90% { content: '00:00:09'; }
+    100% { content: '00:00:10'; }
+}
+
+/* Médiafeltételek */
+@media (min-width: 1500px) {
+    .login-composition { width: 1060px; }
+    .login-scene { min-height: 580px; }
+}
+
+@media (max-width: 1000px) {
+    .film-credit { display: none; }
+    .login-scene {
+        grid-template-columns: 40% 60%;
+        padding: 29px 28px 28px 21px;
+    }
+    .paper-place { padding-left: 10px; }
+    .login-form { padding: 27px 26px 23px; }
+    .login-form h1 { font-size: 50px; }
+    .story-title { font-size: 7.5vw; }
+    .story-hand { max-width: 220px; font-size: 27px; }
+    .scene-label { left: 28px; font-size: 25px; }
+}
+
+@media (max-width: 700px) {
+    .login-film { padding-inline: 9px; }
+    .film-topline {
+        min-height: 47px;
+        padding-inline: 6px 65px;
+        line-height: 1.4;
+    }
+    .film-title { max-width: 240px; }
+    .film-bottomline { min-height: 31px; padding-inline: 5px; }
+    .film-holes { width: 48px; height: 8px; }
+    .login-scene {
+        display: block;
+        min-height: 0;
+        padding: 35px 22px 33px;
+    }
+    .scene-story,
+    .scene-label { display: none; }
+    .paper-place {
+        display: block;
+        max-width: 398px;
+        margin-inline: auto;
+        padding: 0;
+    }
+    .login-form { width: 100%; padding: 27px 27px 23px; }
+    .login-form h1 { font-size: clamp(30px, 7vw, 50px); margin-bottom: 24px; }
+    .scene-shade { background: #080a08a1; }
+    .viewfinder { width: 17px; height: 17px; }
+    .viewfinder--tl { top: 15px; left: 13px; }
+    .viewfinder--br { right: 13px; bottom: 15px; }
+    .film-timecode { top: 15px; left: 42px; }
+    .motion-stamp { width: 85px; height: 85px; right: -13px; top: -25px; font-size: 22px; }
+}
+
+@media (max-width: 420px) {
+    .login-film { padding-inline: 8px; }
+    .login-scene { padding: 30px 17px 27px; }
+    .login-form { padding: 24px 21px 20px; }
+    .paper-kicker { font-size: 11px; }
+    .field { margin-bottom: 17px; }
+    .field input { height: 46px; }
+    .film-bottomline { gap: 10px; font-size: 10px; }
+    .film-holes { width: 32px; }
+    .motion-stamp { width: 78px; height: 78px; right: -8px; top: -22px; font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-form,
+    .scene-still,
+    .film-timecode::after {
+        animation: none;
+    }
+}

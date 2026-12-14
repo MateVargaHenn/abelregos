@@ -1,0 +1,9 @@
+main {
+    width: 100%;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 34px 6.5% 18px;
+    unicode-bidi: isolate;
+}
