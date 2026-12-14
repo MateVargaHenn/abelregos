@@ -2,7 +2,7 @@
     RewriteEngine On
 
     # Belső alkalmazáskönyvtárak tiltása
-    RewriteRule ^(?:src|config|vendor)(?:/|$) - [F,L]
+    RewriteRule ^(?:src|config|vendor|var|bin|tests)(?:/|$) - [F,L]
 
     # Belső fájlok tiltása
     RewriteRule ^bootstrap\.php$ - [F,L]

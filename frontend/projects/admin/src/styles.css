@@ -1,120 +1,155 @@
-/* You can add global styles to this file, and also import other style files */
-
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/display-0.ttf) format('truetype');
-}
-
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(/fonts/display-1.ttf) format('truetype');
-}
-/* Ezt a két @font-face blokkot a globális styles.css-be illeszd. */
-@font-face {
-    font-family: 'Space Mono';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('/fonts/mono-0.ttf') format('truetype');
-}
-
-@font-face {
-    font-family: 'Caveat';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url('/fonts/hand-0.ttf') format('truetype');
-}
-
 :root {
-    --paper: #ece9df;
-    --backing-paper: #c8c7be;
-    --ink: #1b1d1b;
-    --red: #d83c22;
-    --line: #b7b4aa;
-    --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-    --mono: "Space Mono", "Courier New", monospace;
-    --hand: "Caveat", cursive;
-    --entry-duration: 1120ms;
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f2f0eb;
+  background: #101113;
+  line-height: 1.5;
 }
-
 * {
   box-sizing: border-box;
 }
-
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	font-size: 100%;
-	font: inherit;
-	vertical-align: baseline;
-}
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
-	display: block;
-}
-ol, ul {
-	list-style: none;
-}
-blockquote, q {
-	quotes: none;
-}
-blockquote:before, blockquote:after,
-q:before, q:after {
-	content: '';
-	content: none;
-}
-table {
-	border-collapse: collapse;
-	border-spacing: 0;
-}
 body {
-  background-color: var(--paper);
-	line-height: 1;
-  font-family: var(--display);
-  overflow-x: hidden;
+  margin: 0;
 }
-div { 
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+a {
+  color: #d6bd8a;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid #f3d39a;
+  outline-offset: 4px;
+}
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+.panel {
+  background: #191b1e;
+  border: 1px solid #353638;
+  border-radius: 1rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+.login-panel {
+  width: min(100%, 28rem);
+}
+.eyebrow {
+  color: #d6bd8a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.intro {
+  color: #b7b8ba;
+}
+form {
+  margin-top: 2rem;
+}
+label {
   display: block;
-  unicode-bidi: isolate;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
 }
-
-.btn-primary {
-    min-height: 48px;
-    padding: 12px 16px;
-    border: 0;
-    border-radius: 0;
-    background-color: #d83c22;
-    color: #fff;
-    font: 600 16px Arial, sans-serif;
-    cursor: pointer;
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  color: #f2f0eb;
+  background: #101113;
+  border: 1px solid #626365;
+  border-radius: 0.4rem;
 }
-
-.btn-primary:hover {
-    background-color: #bd311b;
+input[aria-invalid='true'] {
+  border-color: #f1a6a6;
 }
-
-::selection {
-    background: var(--red);
-    color: white;
+.field-error {
+  min-height: 1.5rem;
+  font-size: 0.8rem;
+  color: #f1a6a6;
+  margin: 0.25rem 0 0.5rem;
+}
+button {
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: #d6bd8a;
+  color: #171717;
+  font-weight: 700;
+  cursor: pointer;
+}
+form button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+button:hover:not(:disabled) {
+  background: #e8d1a7;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.public-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+.error-message {
+  padding: 0.85rem 1rem;
+  background: #3c2426;
+  border: 1px solid #986368;
+  color: #ffd5d5;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+}
+.dashboard-page {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.admin-header h1 {
+  margin: 0;
+}
+.secondary {
+  background: transparent;
+  color: #d6bd8a;
+  border-color: #7c7057;
+}
+.secondary:hover:not(:disabled) {
+  background: #2b2821;
+}
+.panel strong {
+  overflow-wrap: anywhere;
 }
