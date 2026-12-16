@@ -10,10 +10,14 @@ a böngészőben csak a HttpOnly sessioncookie található.
 2. Másold a `.env.example` fájlt `.env` néven, és állítsd be az `ADMIN_EMAIL` értékét.
 3. Futtasd: `composer password:hash`. Add meg a jelszót a programnak, majd a kiírt
    hash-t másold az `ADMIN_PASSWORD_HASH` értékéhez, egyszeres idézőjelek közé.
-   A jelszó 12–72 bájt hosszú lehet; a terminál a beírt jelszót megjelenítheti.
+   A jelszót a Composer saját terminálos bekérése kezeli; 12–72 bájt hosszú lehet.
 4. Indítsd a backendet: `composer start`.
 5. A `frontend/` mappában: `npm ci`, majd `npm run start:admin`.
 6. Nyisd meg: `http://localhost:4201`.
+
+A hash-generátor közvetlenül is futtatható: `php bin/hash-password.php`.
+Ennél a változatnál a beírt jelszó látható lehet a terminálban.
+A Composer-parancshoz Composer 2.5 vagy újabb szükséges.
 
 A fejlesztői proxy a `/api/**` kéréseket a `http://localhost:8080` backendhez
 továbbítja. A frontend és a cookie így ugyanazon az originen működik, külön

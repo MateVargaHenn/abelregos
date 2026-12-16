@@ -16,7 +16,7 @@
   },
   "scripts": {
     "start": "php -S localhost:8080 -t public public/index.php",
-    "password:hash": "@php bin/hash-password.php",
+    "password:hash": "AbelRegos\\Console\\HashPasswordCommand",
     "test": "@php tests/authentication.php"
   }
 }
